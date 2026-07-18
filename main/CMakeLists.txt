@@ -1,0 +1,14 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "wifi_app.c"
+        "tcp_server.c"
+    INCLUDE_DIRS
+        "."
+    REQUIRES
+        esp_wifi
+        esp_netif
+        nvs_flash
+        lwip
+        t800_policy
+)

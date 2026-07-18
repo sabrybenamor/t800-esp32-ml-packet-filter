@@ -1,0 +1,21 @@
+dependencies:
+  espressif/esp-nn:
+    component_hash: e98a7dd3dfde460b1b4ca982e2ebae0b4831719a8e4659d19c145943deaf682b
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 1.2.3
+  espressif/esp-tflite-micro:
+    component_hash: e3d6780796a9e71a927e2e917744d401126c617d538c7dd6449341ad03262ca2
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 1.3.3
+  idf:
+    component_hash: null
+    source:
+      type: idf
+    version: 4.4.7
+manifest_hash: 17cb4590fbf0f10441de48a37d58dcd2384fb8e0fb55ec9878d3129207d772d7
+target: esp32s3
+version: 1.0.0

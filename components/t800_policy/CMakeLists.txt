@@ -1,0 +1,14 @@
+idf_component_register(
+    SRCS
+        "t800_policy.c"
+        "t800_scaler.c"
+        "t800_model_selector.c"
+        "t800_mlp_tflite.cc"
+        "models/t800_lan_mlp_float32_model.cc"
+    INCLUDE_DIRS
+        "include"
+        "models"
+    REQUIRES
+        esp_timer
+        esp-tflite-micro
+)

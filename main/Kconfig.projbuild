@@ -1,0 +1,15 @@
+menu "Packet Filter Wi-Fi Configuration"
+
+config WIFI_SSID
+    string "Wi-Fi SSID"
+    default "myssid"
+
+config WIFI_PASSWORD
+    string "Wi-Fi Password"
+    default "mypassword"
+
+config TCP_SERVER_PORT
+    int "TCP server port"
+    default 5000
+
+endmenu

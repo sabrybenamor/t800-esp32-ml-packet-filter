@@ -1,0 +1,9 @@
+# ESP-IDF build output
+build/
+
+# Components downloaded by the IDF component manager
+managed_components/
+
+# Local configuration (contains Wi-Fi credentials)
+sdkconfig
+sdkconfig.old

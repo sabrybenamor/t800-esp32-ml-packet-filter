@@ -1,0 +1,48 @@
+#pragma once
+
+#include <stdint.h>
+
+#define T800_FEATURE_COUNT 15
+
+// LAN feature order:
+// 00: ip.id
+// 01: ip.flags.df
+// 02: ip.len
+// 03: ip.dsfield
+// 04: tcp.len
+// 05: tcp.hdr_len
+// 06: tcp.flags.fin
+// 07: tcp.flags.syn
+// 08: tcp.flags.reset
+// 09: tcp.flags.push
+// 10: tcp.flags.ack
+// 11: tcp.flags.urg
+// 12: tcp.flags.cwr
+// 13: tcp.window_size
+// 14: tcp.urgent_pointer
+
+static const float T800_SCALER_MEAN[T800_FEATURE_COUNT] = {
+    3.180953711e+04f, 6.270079017e-01f, 6.597517700e+02f, 2.288647890e+00f,
+    6.122548218e+02f, 2.749690628e+01f, 8.331335336e-02f, 2.892831564e-01f,
+    2.023495547e-02f, 1.013905555e-01f, 6.320906281e-01f, 3.839606792e-02f,
+    9.949652478e-03f, 7.672244629e+03f, 1.045049191e+00f
+};
+
+static const float T800_SCALER_STD[T800_FEATURE_COUNT] = {
+    1.916911133e+04f, 4.836000204e-01f, 6.954168091e+02f, 8.369070053e+00f,
+    6.934079590e+02f, 7.542191982e+00f, 2.763552666e-01f, 4.534296095e-01f,
+    1.408030689e-01f, 3.018451631e-01f, 4.822365344e-01f, 1.921504885e-01f,
+    9.925047308e-02f, 7.879521094e+04f, 2.132314911e+02f
+};
+
+static inline void t800_apply_standard_scaler(const float raw[T800_FEATURE_COUNT],
+                                              float scaled[T800_FEATURE_COUNT])
+{
+    for (int i = 0; i < T800_FEATURE_COUNT; i++) {
+        if (T800_SCALER_STD[i] != 0.0f) {
+            scaled[i] = (raw[i] - T800_SCALER_MEAN[i]) / T800_SCALER_STD[i];
+        } else {
+            scaled[i] = 0.0f;
+        }
+    }
+}
